@@ -1,0 +1,13 @@
+Task 9:
+Of the 1,200,000 reservations, 622,049 (51.84%) had status Completed, but only 27,235 also matched the September date range. The unclustered index ix_status gave MySQL the resId of each completed reservation. To check its date, MySQL had to look up each row in the clustered index on resId (the one that is created automatically). These lookups cause random page reads which is much slower than a sequential scan because it can read pages sequentially and check both conditions together.
+
+Using the lecture’s magnetic-disk figures, one random read per lookup would take about 20.7 minutes (622,049 × 2 ms). Reading the 102.37 MB table sequentially would take about 0.0845 s (102.37 × 825 µs). The indexed query took only 1.08 s because lookups can share pages, cached pages can be read from RAM, and SSDs have lower random-read latency (I'm using an SSD). The scan estimate covers only data transfer, while the measured time also includes filtering rows and calculating the result.
+
+With IGNORE INDEX (ix_status), W2 took 0.56 s, 0.53 s, and 0.35 s. Its median of 0.53 s was close to the 0.51 s baseline. After ANALYZE TABLE Reservation, MySQL still chose ix_status. I would drop this index for W2 because using it took about twice as long as a full scan.
+
+Task 10:
+With (status, plannedStart), MySQL could go directly to the September entries within the Completed group. With (plannedStart, status), the September range included all statuses, so MySQL checked the status as it scanned. Both plans returned 27,235 matching reservations. Their median times were close: 0.08 s for status first and 0.07 s for date first, compared with the 0.51 s baseline. I would choose (status, plannedStart) for W2 because it targets the matching range directly. A possible general rule is to put the equality column first and the range column second.
+
+Task 11:
+Adding plannedEnd to (status, plannedStart) made ix_cover a covering index for W2 (the index contains all of the columns for query to work directly WITH the index). The Extra column changed from Using index condition to Using where; Using index. MySQL could now find the completed September reservations and calculate their average duration directly from the index, without fetching plannedEnd from each table row. The query returned the same 27,235 reservations and average of 36.3532 hours. Its median time fell from 0.51 s to 0.02 s, giving a total speed-up of 25.5×. I kept ix_cover for the rest of the lab.
+

@@ -1,0 +1,66 @@
+mysql> SELECT @@innodb_buffer_pool_size/1048576 AS bufferPoolMB;
++--------------+
+| bufferPoolMB |
++--------------+
+|     128.0000 |
++--------------+
+1 row in set (0.04 sec)
+
+mysql> 
+mysql> SELECT NAME, ROUND(FILE_SIZE/1048576) AS sizeMB
+    -> FROM information_schema.INNODB_TABLESPACES
+    -> WHERE NAME = 'rlms_perf/Reservation';
++-----------------------+--------+
+| NAME                  | sizeMB |
++-----------------------+--------+
+| rlms_perf/reservation |    236 |
++-----------------------+--------+
+1 row in set (0.10 sec)
+
+mysql> SELECT index_name,
+    ->        ROUND(SUM(stat_value) * 16384 / 1048576) AS sizeMB
+    -> FROM mysql.innodb_index_stats
+    -> WHERE database_name = 'rlms_perf'
+    ->   AND table_name    = 'Reservation'
+    ->   AND stat_name     = 'size'
+    -> GROUP BY index_name;
+Empty set (0.06 sec)
+
+mysql> SELECT index_name,
+    ->        ROUND(SUM(stat_value) * 16384 / 1048576) AS sizeMB
+    -> FROM mysql.innodb_index_stats
+    -> WHERE database_name = 'rlms_perf'
+    ->   AND LOWER(table_name) = 'reservation'
+    ->   AND stat_name = 'size'
+    -> GROUP BY index_name;
++-------------+--------+
+| index_name  | sizeMB |
++-------------+--------+
+| PRIMARY     |     98 |
+| approverPid |     29 |
+| ix_cover    |     37 |
+| madeByPid   |     27 |
+| projectCode |     40 |
++-------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> SET GLOBAL innodb_buffer_pool_dump_at_shutdown = OFF;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT @@innodb_buffer_pool_dump_at_shutdown;   -- must show 0
++---------------------------------------+
+| @@innodb_buffer_pool_dump_at_shutdown |
++---------------------------------------+
+|                                     0 |
++---------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT @@datadir;                                -- note this path
++---------------------------------------------+
+| @@datadir                                   |
++---------------------------------------------+
+| C:\ProgramData\MySQL\MySQL Server 8.0\Data\ |
++---------------------------------------------+
+1 row in set (0.00 sec)
+
+mysql> notee

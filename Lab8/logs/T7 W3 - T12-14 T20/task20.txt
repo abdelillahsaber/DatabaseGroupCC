@@ -1,0 +1,68 @@
+mysql> CREATE TABLESPACE rlms_arch
+    ->     ADD DATAFILE 'rlms_arch.ibd' ENGINE = InnoDB;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE ReservationArchive2025Q1 (
+    ->     resId        INT PRIMARY KEY,
+    ->     plannedStart DATETIME    NOT NULL,
+    ->     plannedEnd   TIMESTAMP   NOT NULL,
+    ->     status       VARCHAR(20) NOT NULL,
+    ->     madeByPid    INT         NOT NULL
+    -> ) TABLESPACE rlms_arch;
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> INSERT INTO ReservationArchive2025Q1
+    -> SELECT resId, plannedStart, plannedEnd, status, madeByPid
+    -> FROM Reservation WHERE plannedStart < '2025-04-01';
+Query OK, 148001 rows affected (3.44 sec)
+Records: 148001  Duplicates: 0  Warnings: 0
+
+mysql> SELECT COUNT(*) FROM ReservationArchive2025Q1;
++----------+
+| COUNT(*) |
++----------+
+|   148001 |
++----------+
+1 row in set (0.01 sec)
+
+mysql> 
+mysql> SELECT NAME, SPACE_TYPE
+    -> FROM information_schema.INNODB_TABLESPACES
+    -> WHERE NAME = 'rlms_arch';
++-----------+------------+
+| NAME      | SPACE_TYPE |
++-----------+------------+
+| rlms_arch | General    |
++-----------+------------+
+1 row in set (0.27 sec)
+
+mysql> 
+mysql> SELECT FILE_NAME, TABLESPACE_NAME
+    -> FROM information_schema.FILES
+    -> WHERE TABLESPACE_NAME = 'rlms_arch';
++-----------------+-----------------+
+| FILE_NAME       | TABLESPACE_NAME |
++-----------------+-----------------+
+| ./rlms_arch.ibd | rlms_arch       |
++-----------------+-----------------+
+1 row in set (0.04 sec)
+
+mysql> CREATE INDEX ix_h USING HASH ON Laboratory(name);
+Query OK, 0 rows affected, 1 warning (0.08 sec)
+Records: 0  Duplicates: 0  Warnings: 1
+
+mysql> SHOW INDEXES FROM Laboratory;
++------------+------------+---------------+--------------+---------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| Table      | Non_unique | Key_name      | Seq_in_index | Column_name   | Collation | Cardinality | Sub_part | Packed | Null | Index_type | Comment | Index_comment | Visible | Expression |
++------------+------------+---------------+--------------+---------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+| laboratory |          0 | PRIMARY       |            1 | labId         | A         |          40 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| laboratory |          1 | supervisorPid |            1 | supervisorPid | A         |          39 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
+| laboratory |          1 | ix_h          |            1 | name          | A         |          40 |     NULL |   NULL |      | BTREE      |         |               | YES     | NULL       |
++------------+------------+---------------+--------------+---------------+-----------+-------------+----------+--------+------+------------+---------+---------------+---------+------------+
+3 rows in set (0.07 sec)
+
+mysql> DROP INDEX ix_h ON Laboratory;
+Query OK, 0 rows affected (0.03 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> notee

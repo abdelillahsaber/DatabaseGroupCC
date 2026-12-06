@@ -1,0 +1,27 @@
+mysql> source logss/t15a.sql
+Database changed
+ERROR 1503 (HY000): A PRIMARY KEY must include all columns in the table's partitioning function (prefixed columns are not considered).
+mysql> source logss/t15b.sql
+Database changed
+ERROR 1506 (HY000): Foreign keys are not yet supported in conjunction with partitioning
+mysql> notee
+
+mysql> source logss/t15c.sql
+Database changed
+Query OK, 0 rows affected (0.38 sec)
+
+mysql> notee
+mysql> INSERT INTO ReservationP SELECT * FROM Reservation;
+Query OK, 1200000 rows affected (56.72 sec)
+Records: 1200000  Duplicates: 0  Warnings: 0
+
+mysql> notee
+mysql> SELECT COUNT(*) FROM ReservationP;
++----------+
+| COUNT(*) |
++----------+
+|  1200000 |
++----------+
+1 row in set (0.71 sec)
+
+mysql> notee

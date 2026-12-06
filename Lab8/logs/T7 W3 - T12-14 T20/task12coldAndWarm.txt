@@ -1,0 +1,58 @@
+mysql> SELECT COUNT(*) FROM information_schema.INNODB_BUFFER_PAGE
+    -> WHERE INDEX_NAME LIKE '%ix_cover%';
++----------+
+| COUNT(*) |
++----------+
+|        0 |
++----------+
+1 row in set (0.11 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.09 sec)
+
+mysql> SELECT COUNT(*) FROM information_schema.INNODB_BUFFER_PAGE
+    -> WHERE INDEX_NAME LIKE '%ix_cover%';
++----------+
+| COUNT(*) |
++----------+
+|       49 |
++----------+
+1 row in set (0.02 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.03 sec)
+
+mysql> SELECT COUNT(*) AS nCompleted,
+    ->        AVG(TIMESTAMPDIFF(HOUR, plannedStart, plannedEnd)) AS avgHours
+    -> FROM Reservation
+    -> WHERE status = 'Completed'
+    ->   AND plannedStart >= '2026-09-01'
+    ->   AND plannedStart <  '2026-10-01';
++------------+----------+
+| nCompleted | avgHours |
++------------+----------+
+|      27235 |  36.3532 |
++------------+----------+
+1 row in set (0.02 sec)
+
+mysql> notee

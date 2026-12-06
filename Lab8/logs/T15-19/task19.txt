@@ -1,0 +1,111 @@
+mysql> SHOW VARIABLES LIKE 'innodb_file_per_table';
++-----------------------+-------+
+| Variable_name         | Value |
++-----------------------+-------+
+| innodb_file_per_table | ON    |
++-----------------------+-------+
+1 row in set, 1 warning (0.04 sec)
+
+mysql> SELECT FILE_NAME FROM information_schema.FILES WHERE FILE_NAME LIKE '%rlms_perf%';
++----------------------------------------+
+| FILE_NAME                              |
++----------------------------------------+
+| ./rlms_perf/academic.ibd               |
+| ./rlms_perf/administrative.ibd         |
+| ./rlms_perf/advises.ibd                |
+| ./rlms_perf/attached.ibd               |
+| ./rlms_perf/budget.ibd                 |
+| ./rlms_perf/calibrationrecord.ibd      |
+| ./rlms_perf/certification.ibd          |
+| ./rlms_perf/consumable.ibd             |
+| ./rlms_perf/consumes.ibd               |
+| ./rlms_perf/employee.ibd               |
+| ./rlms_perf/equipmentmodel.ibd         |
+| ./rlms_perf/equipmentunit.ibd          |
+| ./rlms_perf/faculty.ibd                |
+| ./rlms_perf/fundslab.ibd               |
+| ./rlms_perf/fundsprj.ibd               |
+| ./rlms_perf/holds.ibd                  |
+| ./rlms_perf/laboratory.ibd             |
+| ./rlms_perf/maintenance.ibd            |
+| ./rlms_perf/participates.ibd           |
+| ./rlms_perf/person.ibd                 |
+| ./rlms_perf/requires.ibd               |
+| ./rlms_perf/researchproject.ibd        |
+| ./rlms_perf/reservation.ibd            |
+| ./rlms_perf/reservationp#p#p2025q1.ibd |
+| ./rlms_perf/reservationp#p#p2025q2.ibd |
+| ./rlms_perf/reservationp#p#p2025q3.ibd |
+| ./rlms_perf/reservationp#p#p2025q4.ibd |
+| ./rlms_perf/reservationp#p#p2026q1.ibd |
+| ./rlms_perf/reservationp#p#p2026q2.ibd |
+| ./rlms_perf/reservationp#p#p2026q3.ibd |
+| ./rlms_perf/reservationp#p#p2026q4.ibd |
+| ./rlms_perf/reservationp#p#pmax.ibd    |
+| ./rlms_perf/reserves.ibd               |
+| ./rlms_perf/stocks.ibd                 |
+| ./rlms_perf/student.ibd                |
+| ./rlms_perf/supplier.ibd               |
+| ./rlms_perf/supplies.ibd               |
+| ./rlms_perf/technical.ibd              |
++----------------------------------------+
+38 rows in set (0.02 sec)
+
+mysql> SELECT NAME, ROUND(FILE_SIZE/1048576) AS sizeMB FROM information_schema.INNODB_TABLESPACES WHERE NAME LIKE 'rlms_perf/%' ORDER BY FILE_SIZE DESC;
++----------------------------------+--------+
+| NAME                             | sizeMB |
++----------------------------------+--------+
+| rlms_perf/reservation            |    236 |
+| rlms_perf/reserves               |    108 |
+| rlms_perf/consumes               |     44 |
+| rlms_perf/maintenance            |     20 |
+| rlms_perf/reservationp#p#p2026q4 |     20 |
+| rlms_perf/reservationp#p#p2026q3 |     20 |
+| rlms_perf/reservationp#p#p2026q2 |     20 |
+| rlms_perf/reservationp#p#p2026q1 |     20 |
+| rlms_perf/reservationp#p#p2025q4 |     20 |
+| rlms_perf/reservationp#p#p2025q3 |     20 |
+| rlms_perf/reservationp#p#p2025q2 |     20 |
+| rlms_perf/reservationp#p#p2025q1 |     20 |
+| rlms_perf/person                 |     12 |
+| rlms_perf/equipmentunit          |     11 |
+| rlms_perf/calibrationrecord      |     10 |
+| rlms_perf/student                |      9 |
+| rlms_perf/advises                |      9 |
+| rlms_perf/holds                  |      9 |
+| rlms_perf/attached               |      1 |
+| rlms_perf/employee               |      1 |
+| rlms_perf/participates           |      1 |
+| rlms_perf/stocks                 |      0 |
+| rlms_perf/budget                 |      0 |
+| rlms_perf/fundsprj               |      0 |
+| rlms_perf/supplies               |      0 |
+| rlms_perf/researchproject        |      0 |
+| rlms_perf/academic               |      0 |
+| rlms_perf/technical              |      0 |
+| rlms_perf/consumable             |      0 |
+| rlms_perf/faculty                |      0 |
+| rlms_perf/requires               |      0 |
+| rlms_perf/equipmentmodel         |      0 |
+| rlms_perf/fundslab               |      0 |
+| rlms_perf/laboratory             |      0 |
+| rlms_perf/certification          |      0 |
+| rlms_perf/supplier               |      0 |
+| rlms_perf/administrative         |      0 |
+| rlms_perf/reservationp#p#pmax    |      0 |
++----------------------------------+--------+
+38 rows in set (0.12 sec)
+
+mysql> SELECT index_name, ROUND(SUM(stat_value)*16384/1048576) AS sizeMB FROM mysql.innodb_index_stats WHERE database_name='rlms_perf' AND table_name='reservation' AND stat_name='size' GROUP BY index_name;
++-------------+--------+
+| index_name  | sizeMB |
++-------------+--------+
+| PRIMARY     |     98 |
+| approverPid |     29 |
+| ix_cover    |     37 |
+| madeByPid   |     27 |
+| projectCode |     40 |
++-------------+--------+
+5 rows in set (0.00 sec)
+
+mysql> tee logss/task20.txt

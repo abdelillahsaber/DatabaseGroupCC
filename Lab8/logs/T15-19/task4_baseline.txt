@@ -1,0 +1,41 @@
+mysql> USE rlms_perf;
+Database changed
+mysql> SELECT NAME, ROUND(FILE_SIZE/1048576) AS sizeMB
+    -> FROM information_schema.INNODB_TABLESPACES
+    -> WHERE NAME LIKE 'rlms_perf/%' ORDER BY FILE_SIZE DESC;
++-----------------------------+--------+
+| NAME                        | sizeMB |
++-----------------------------+--------+
+| rlms_perf/reservation       |    236 |
+| rlms_perf/reserves          |    108 |
+| rlms_perf/consumes          |     44 |
+| rlms_perf/maintenance       |     20 |
+| rlms_perf/person            |     12 |
+| rlms_perf/equipmentunit     |     11 |
+| rlms_perf/calibrationrecord |     10 |
+| rlms_perf/student           |      9 |
+| rlms_perf/advises           |      9 |
+| rlms_perf/holds             |      9 |
+| rlms_perf/attached          |      1 |
+| rlms_perf/employee          |      1 |
+| rlms_perf/participates      |      1 |
+| rlms_perf/stocks            |      0 |
+| rlms_perf/budget            |      0 |
+| rlms_perf/fundsprj          |      0 |
+| rlms_perf/supplies          |      0 |
+| rlms_perf/researchproject   |      0 |
+| rlms_perf/academic          |      0 |
+| rlms_perf/technical         |      0 |
+| rlms_perf/faculty           |      0 |
+| rlms_perf/consumable        |      0 |
+| rlms_perf/laboratory        |      0 |
+| rlms_perf/fundslab          |      0 |
+| rlms_perf/equipmentmodel    |      0 |
+| rlms_perf/requires          |      0 |
+| rlms_perf/administrative    |      0 |
+| rlms_perf/certification     |      0 |
+| rlms_perf/supplier          |      0 |
++-----------------------------+--------+
+29 rows in set (0.14 sec)
+
+mysql> notee

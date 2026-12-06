@@ -1,0 +1,70 @@
+mysql> EXPLAIN SELECT COUNT(*) FROM ReservationP WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----+-------------+--------------+------------+-------+---------------+---------+---------+------+--------+----------+--------------------------+
+| id | select_type | table        | partitions | type  | possible_keys | key     | key_len | ref  | rows   | filtered | Extra                    |
++----+-------------+--------------+------------+-------+---------------+---------+---------+------+--------+----------+--------------------------+
+|  1 | SIMPLE      | ReservationP | p2026q3    | index | PRIMARY       | PRIMARY | 9       | NULL | 150701 |    11.11 | Using where; Using index |
++----+-------------+--------------+------------+-------+---------------+---------+---------+------+--------+----------+--------------------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> notee
+mysql> SELECT COUNT(*) FROM ReservationP WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----------+
+| COUNT(*) |
++----------+
+|   151420 |
++----------+
+1 row in set (0.17 sec)
+
+mysql> SELECT COUNT(*) FROM ReservationP WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----------+
+| COUNT(*) |
++----------+
+|   151420 |
++----------+
+1 row in set (0.15 sec)
+
+mysql> SELECT COUNT(*) FROM ReservationP WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----------+
+| COUNT(*) |
++----------+
+|   151420 |
++----------+
+1 row in set (0.12 sec)
+
+mysql> notee
+----> 'The median is 0.15s'.
+
+mysql> SELECT COUNT(*) FROM Reservation IGNORE INDEX(ix_cover) WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----------+
+| COUNT(*) |
++----------+
+|   151420 |
++----------+
+1 row in set (1.95 sec)
+
+mysql> SELECT COUNT(*) FROM Reservation IGNORE INDEX(ix_cover) WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----------+
+| COUNT(*) |
++----------+
+|   151420 |
++----------+
+1 row in set (1.98 sec)
+
+mysql> SELECT COUNT(*) FROM Reservation IGNORE INDEX(ix_cover) WHERE plannedStart >= '2026-07-01' AND plannedStart < '2026-10-01';
++----------+
+| COUNT(*) |
++----------+
+|   151420 |
++----------+
+1 row in set (1.76 sec)
+
+mysql> notee
+mysql> EXPLAIN SELECT COUNT(*) FROM ReservationP WHERE MONTH(plannedStart) = 9;
++----+-------------+--------------+----------------------------------------------------------------------+-------+---------------+---------+---------+------+---------+----------+--------------------------+
+| id | select_type | table        | partitions                                                           | type  | possible_keys | key     | key_len | ref  | rows    | filtered | Extra                    |
++----+-------------+--------------+----------------------------------------------------------------------+-------+---------------+---------+---------+------+---------+----------+--------------------------+
+|  1 | SIMPLE      | ReservationP | p2025q1,p2025q2,p2025q3,p2025q4,p2026q1,p2026q2,p2026q3,p2026q4,pmax | index | NULL          | PRIMARY | 9       | NULL | 1194146 |   100.00 | Using where; Using index |
++----+-------------+--------------+----------------------------------------------------------------------+-------+---------------+---------+---------+------+---------+----------+--------------------------+
+1 row in set, 1 warning (0.00 sec)
+
+mysql> notee
