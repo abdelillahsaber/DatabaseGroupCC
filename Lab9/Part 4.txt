@@ -1,0 +1,48 @@
+PART 4
+
+Warm-up:
+1. S1 is NOT a serial schedule. Because R2(B), an operation coming from T2 is interleaved between R1(A) and W1(A), two operations coming from T1
+
+2. Yes S1 is serializable.
+Since R2(B) and W1(A) are non-conflicting operations, we can switch them swap them, giving us:
+
+R1(A), W1(A), R2(B), W2(B)
+
+Which is just T1 -> T2 (a serial order)
+
+Dependency graph:
+
+1. Conflicting operations pairs:
+
+- R1(A), W2(A)
+- W2(A), R3(A)
+- W2(A), W1(A)
+- R3(A), W1(A)
+- W3(B), R2(B)
+
+2. See the graph
+
+3. Yes the graph contains 2 cycles. The theorem in the lecture states that a schedule is conflict serializable if and only if its dependency graph is acyclic. Thus we can conclude that S3 is NOT conflict serializable.
+The existence of a cycle in the dependency graph does not automatically mean that the S3 is not serializable. So to check whether in this case if S3 is serializable, one would need set up initial values for testing purposes and trace S3, as well as trying every possible combinations between 3 transactions, which would mean 6 traces. And at the end, you would need to check which ones agree with the previous trace of S3.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

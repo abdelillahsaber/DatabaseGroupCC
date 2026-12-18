@@ -1,0 +1,38 @@
+Part 5 Strict Two-Phase Locking
+
+For Schedule 1:
+
+T1 : R(A), W (A), R(B)
+T2 : R(B), W (B)
+
+S1 : R1(A), W1(A), R2(B), W2(B), R1(B)
+
+(a) Yes, this is compatible with strict 2PL.
+(b) Justification:
+
+T1 requests an S-LOCK on A then requests an upgrade to an X-LOCK on A. Both requests are granted because no other transaction holds a lock on A. T2 then requests both an S-LOCK on B then also requests an upgrade to an X-LOCK on B, which are granted by the lock manager because no other transaction holds a lock on B. Since W2(B) is the last operation of T2, it COMMITS and drops all the locks it has, which are S-LOCK and X-LOCK on B. T1 then requests an S-LOCK on B, which is available since T2 committed, so it is granted by the lock manager and T1 performs the read on B. After that, T1 commits and then releases all of its locks.
+
+-> This schedule respects strict 2PL
+
+For Schedule 2:
+
+T1 : R(A), W (A), R(B)
+T2 : R(A), W (A), R(B), W (B)
+S2 : R1(A), W1(A), R2(A), W2(A), R1(B), R2(B), W2(B)
+
+(a) No, this is not compatible with strict 2PL.
+(b) Justification:
+
+Suppose this schedule is compatible with STRICT 2PL.
+
+T1 requests an S-LOCK on A then requests an upgrade to an X-LOCK on A. Both requests are granted because no other transaction holds a lock on A. T2 requests an S-LOCK on A, since we supposed that this schedule is compatible with strict 2P, T1 still has a hold of the X-LOCK on A and that T1 has not yet committed (because there is still R1(B) later in the schedule) R2(A) won't run. Thus T2 waits. But if T2 waits for T1 to commit, then we would have a different schedule then the proposed one. Contradiction.
+
+
+
+
+
+
+
+
+
+
