@@ -1,0 +1,53 @@
+mysql> SELECT quantityOnHand FROM Stocks WHERE labId = 1 AND consId = 1;
++----------------+
+| quantityOnHand |
++----------------+
+|          75.00 |
++----------------+
+1 row in set (0.03 sec)
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT quantityOnHand FROM Stocks WHERE labId = 1 AND consId = 1;
++----------------+
+| quantityOnHand |
++----------------+
+|          75.00 |
++----------------+
+1 row in set (0.00 sec)
+
+mysql> SELECT quantityOnHand FROM Stocks WHERE labId = 1 AND consId = 1;
++----------------+
+| quantityOnHand |
++----------------+
+|          75.00 |
++----------------+
+1 row in set (0.01 sec)
+
+mysql> COMMIT;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT quantityOnHand FROM Stocks WHERE labId = 1 AND consId = 1;
++----------------+
+| quantityOnHand |
++----------------+
+|          70.00 |
++----------------+
+1 row in set (0.00 sec)
+
+-----------------------------------------------------------------
+Task2:
+
+
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT resId , status FROM Reservation WHERE resId = 9 FOR UPDATE;
+ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
+mysql> 
+mysql> START TRANSACTION;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> SELECT resId , status FROM Reservation WHERE resId = 9 FOR UPDATE;
+ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction

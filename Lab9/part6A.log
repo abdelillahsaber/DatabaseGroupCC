@@ -1,0 +1,240 @@
+mysql> START TRANSACTION ;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> UPDATE Stocks SET quantityOnHand = quantityOnHand - 1
+    -> WHERE labId = 1 AND consId = 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> UPDATE Stocks SET quantityOnHand = quantityOnHand - 1
+    -> WHERE labId = 1 AND consId = 2;
+Query OK, 1 row affected (27.28 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SHOW ENGINE INNODB STATUS\G
+*************************** 1. row ***************************
+  Type: InnoDB
+  Name: 
+Status: 
+=====================================
+2026-12-13 19:14:04 0x16d3f7000 INNODB MONITOR OUTPUT
+=====================================
+Per second averages calculated from the last 2 seconds
+-----------------
+BACKGROUND THREAD
+-----------------
+srv_master_thread loops: 42 srv_active, 0 srv_shutdown, 8300 srv_idle
+srv_master_thread log flush and writes: 0
+----------
+SEMAPHORES
+----------
+OS WAIT ARRAY INFO: reservation count 38
+OS WAIT ARRAY INFO: signal count 48
+RW-shared spins 0, rounds 0, OS waits 0
+RW-excl spins 0, rounds 0, OS waits 0
+RW-sx spins 0, rounds 0, OS waits 0
+Spin rounds per wait: 0.00 RW-shared, 0.00 RW-excl, 0.00 RW-sx
+------------------------
+LATEST DETECTED DEADLOCK
+------------------------
+2026-12-13 19:10:51 0x16c1cf000
+*** (1) TRANSACTION:
+TRANSACTION 20590, ACTIVE 66 sec starting index read
+mysql tables in use 1, locked 1
+LOCK WAIT 3 lock struct(s), heap size 1128, 2 row lock(s), undo log entries 1
+MySQL thread id 13, OS thread handle 6127841280, query id 388 localhost root updating
+UPDATE Stocks SET quantityOnHand = quantityOnHand - 1
+WHERE labId = 1 AND consId = 2
+
+*** (1) HOLDS THE LOCK(S):
+RECORD LOCKS space id 491 page no 4 n bits 72 index PRIMARY of table `rlms`.`stocks` trx id 20590 lock_mode X locks rec but not gap
+Record lock, heap no 2 PHYSICAL RECORD: n_fields 9; compact format; info bits 0
+ 0: len 4; hex 80000001; asc     ;;
+ 1: len 4; hex 80000001; asc     ;;
+ 2: len 6; hex 00000000506e; asc     Pn;;
+ 3: len 7; hex 010000013f2872; asc     ?(r;;
+ 4: len 6; hex 800000004a00; asc     J ;;
+ 5: len 3; hex 8fd55b; asc   [;;
+ 6: SQL NULL;
+ 7: len 4; hex 80000006; asc     ;;
+ 8: len 3; hex 8fd42f; asc   /;;
+
+
+*** (1) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 491 page no 4 n bits 72 index PRIMARY of table `rlms`.`stocks` trx id 20590 lock_mode X locks rec but not gap waiting
+Record lock, heap no 3 PHYSICAL RECORD: n_fields 9; compact format; info bits 0
+ 0: len 4; hex 80000001; asc     ;;
+ 1: len 4; hex 80000002; asc     ;;
+ 2: len 6; hex 00000000506f; asc     Po;;
+ 3: len 7; hex 02000001912c50; asc      ,P;;
+ 4: len 6; hex 800000000b00; asc       ;;
+ 5: len 3; hex 8fd50b; asc    ;;
+ 6: len 16; hex 726f6f6d2074656d7065726174757265; asc room temperature;;
+ 7: len 4; hex 80000007; asc     ;;
+ 8: len 3; hex 8fd481; asc    ;;
+
+
+*** (2) TRANSACTION:
+TRANSACTION 20591, ACTIVE 42 sec starting index read
+mysql tables in use 1, locked 1
+LOCK WAIT 3 lock struct(s), heap size 1128, 2 row lock(s), undo log entries 1
+MySQL thread id 12, OS thread handle 6126727168, query id 389 localhost root updating
+UPDATE Stocks SET quantityOnHand = quantityOnHand - 1
+WHERE labId = 1 AND consId = 1
+
+*** (2) HOLDS THE LOCK(S):
+RECORD LOCKS space id 491 page no 4 n bits 72 index PRIMARY of table `rlms`.`stocks` trx id 20591 lock_mode X locks rec but not gap
+Record lock, heap no 3 PHYSICAL RECORD: n_fields 9; compact format; info bits 0
+ 0: len 4; hex 80000001; asc     ;;
+ 1: len 4; hex 80000002; asc     ;;
+ 2: len 6; hex 00000000506f; asc     Po;;
+ 3: len 7; hex 02000001912c50; asc      ,P;;
+ 4: len 6; hex 800000000b00; asc       ;;
+ 5: len 3; hex 8fd50b; asc    ;;
+ 6: len 16; hex 726f6f6d2074656d7065726174757265; asc room temperature;;
+ 7: len 4; hex 80000007; asc     ;;
+ 8: len 3; hex 8fd481; asc    ;;
+
+
+*** (2) WAITING FOR THIS LOCK TO BE GRANTED:
+RECORD LOCKS space id 491 page no 4 n bits 72 index PRIMARY of table `rlms`.`stocks` trx id 20591 lock_mode X locks rec but not gap waiting
+Record lock, heap no 2 PHYSICAL RECORD: n_fields 9; compact format; info bits 0
+ 0: len 4; hex 80000001; asc     ;;
+ 1: len 4; hex 80000001; asc     ;;
+ 2: len 6; hex 00000000506e; asc     Pn;;
+ 3: len 7; hex 010000013f2872; asc     ?(r;;
+ 4: len 6; hex 800000004a00; asc     J ;;
+ 5: len 3; hex 8fd55b; asc   [;;
+ 6: SQL NULL;
+ 7: len 4; hex 80000006; asc     ;;
+ 8: len 3; hex 8fd42f; asc   /;;
+
+*** WE ROLL BACK TRANSACTION (2)
+------------
+TRANSACTIONS
+------------
+Trx id counter 20595
+Purge done for trx's n:o < 20595 undo n:o < 0 state: running but idle
+History list length 0
+LIST OF TRANSACTIONS FOR EACH SESSION:
+---TRANSACTION 281985922848992, not started
+0 lock struct(s), heap size 1128, 0 row lock(s)
+---TRANSACTION 281985922848200, not started
+0 lock struct(s), heap size 1128, 0 row lock(s)
+---TRANSACTION 281985922847408, not started
+0 lock struct(s), heap size 1128, 0 row lock(s)
+---TRANSACTION 281985922846616, not started
+0 lock struct(s), heap size 1128, 0 row lock(s)
+---TRANSACTION 281985922845824, not started
+0 lock struct(s), heap size 1128, 0 row lock(s)
+---TRANSACTION 281985922845032, not started
+0 lock struct(s), heap size 1128, 0 row lock(s)
+---TRANSACTION 281985922844240, not started
+0 lock struct(s), heap size 1128, 0 row lock(s)
+---TRANSACTION 20590, ACTIVE 259 sec
+3 lock struct(s), heap size 1128, 2 row lock(s), undo log entries 2
+MySQL thread id 13, OS thread handle 6127841280, query id 390 localhost root starting
+SHOW ENGINE INNODB STATUS
+--------
+FILE I/O
+--------
+I/O thread 0 state: waiting for i/o request (insert buffer thread)
+I/O thread 1 state: waiting for i/o request (read thread)
+I/O thread 2 state: waiting for i/o request (read thread)
+I/O thread 3 state: waiting for i/o request (read thread)
+I/O thread 4 state: waiting for i/o request (read thread)
+I/O thread 5 state: waiting for i/o request (read thread)
+I/O thread 6 state: waiting for i/o request (write thread)
+I/O thread 7 state: waiting for i/o request (write thread)
+I/O thread 8 state: waiting for i/o request (write thread)
+I/O thread 9 state: waiting for i/o request (write thread)
+Pending normal aio reads: [0, 0, 0, 0, 0] , aio writes: [0, 0, 0, 0] ,
+ ibuf aio reads:
+Pending flushes (fsync) log: 0; buffer pool: 0
+1297 OS file reads, 10634 OS file writes, 5793 OS fsyncs
+0.00 reads/s, 0 avg bytes/read, 0.00 writes/s, 0.00 fsyncs/s
+-------------------------------------
+INSERT BUFFER AND ADAPTIVE HASH INDEX
+-------------------------------------
+Ibuf: size 1, free list len 0, seg size 2, 0 merges
+merged operations:
+ insert 0, delete mark 0, delete 0
+discarded operations:
+ insert 0, delete mark 0, delete 0
+Hash table size 34679, node heap has 0 buffer(s)
+Hash table size 34679, node heap has 0 buffer(s)
+Hash table size 34679, node heap has 0 buffer(s)
+Hash table size 34679, node heap has 0 buffer(s)
+Hash table size 34679, node heap has 0 buffer(s)
+Hash table size 34679, node heap has 0 buffer(s)
+Hash table size 34679, node heap has 0 buffer(s)
+Hash table size 34679, node heap has 0 buffer(s)
+0.00 hash searches/s, 0.00 non-hash searches/s
+---
+LOG
+---
+Log capacity                 104857600
+Log capacity used            104857600
+Log sequence number          1502346170
+Log buffer assigned up to    1502346170
+Log buffer completed up to   1502346170
+Log written up to            1502346170
+Log flushed up to            1502346170
+Added dirty pages up to      1502346170
+Pages flushed up to          1502346170
+Last checkpoint at           1502346170
+Log minimum file id is       456
+Log maximum file id is       458
+5113 log i/o's done, 0.00 log i/o's/second
+----------------------
+BUFFER POOL AND MEMORY
+----------------------
+Total large memory allocated 0
+Dictionary memory allocated 908487
+Buffer pool size   8191
+Free buffers       6330
+Database pages     1861
+Old database pages 666
+Modified db pages  0
+Pending reads      0
+Pending writes: LRU 0, flush list 0, single page 0
+Pages made young 2358, not young 1967
+0.00 youngs/s, 0.00 non-youngs/s
+Pages read 1147, created 913, written 4772
+0.00 reads/s, 0.00 creates/s, 0.00 writes/s
+No buffer pool page gets since the last printout
+Pages read ahead 0.00/s, evicted without access 0.00/s, Random read ahead 0.00/s
+LRU len: 1861, unzip_LRU len: 0
+I/O sum[0]:cur[0], unzip sum[0]:cur[0]
+--------------
+ROW OPERATIONS
+--------------
+0 queries inside InnoDB, 0 queries in queue
+0 read views open inside InnoDB
+Process ID=607, Main thread ID=0x16c3ff000 , state=sleeping
+Number of rows inserted 398, updated 13, deleted 2, read 173
+0.00 inserts/s, 0.00 updates/s, 0.00 deletes/s, 0.00 reads/s
+Number of system rows inserted 3081, updated 13132, deleted 2782, read 40093
+0.00 inserts/s, 0.00 updates/s, 0.00 deletes/s, 0.00 reads/s
+----------------------------
+END OF INNODB MONITOR OUTPUT
+============================
+
+1 row in set (0.01 sec)
+
+mysql> ROLLBACK
+    -> ;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> SELECT labId, consId, quantityOnHand
+    -> FROM Stocks
+    -> WHERE labId = 1 AND consId IN (1,2);
++-------+--------+----------------+
+| labId | consId | quantityOnHand |
++-------+--------+----------------+
+|     1 |      1 |          75.00 |
+|     1 |      2 |          12.00 |
++-------+--------+----------------+
+2 rows in set (0.00 sec)
+
+mysql> notee
